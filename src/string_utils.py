@@ -4,11 +4,11 @@ class StringUtils:
         return text[::-1]
 
     def is_palindrome(self, text):
-        """Check if the string is a palindrome (ignoring spaces and case)."""
+        """Check if the string is a palindrome (ignoring punctuation, spaces, and case)."""
         if not text:
             return True
 
-        cleaned = "".join(text.split()).lower()
+        cleaned = "".join(char.lower() for char in text if char.isalnum())
         return cleaned == cleaned[::-1]
 
     def count_words(self, text):
