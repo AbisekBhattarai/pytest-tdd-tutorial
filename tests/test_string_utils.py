@@ -49,7 +49,8 @@ class TestStringUtils:
 
     def test_palindrome_with_punctuation(self, string_utils):
         """Test palindrome detection with punctuation."""
-        assert string_utils.is_palindrome("A man, a plan, a canal: Panama") is False
+        assert string_utils.is_palindrome("A man, a plan, a canal: Panama") is True
+        assert string_utils.is_palindrome("No lemon, no melon!") is True
 
     def test_count_words_with_multiple_spaces(self, string_utils):
         """Test word counting with multiple consecutive spaces."""
