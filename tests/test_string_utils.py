@@ -42,6 +42,7 @@ class TestStringUtils:
         """Test that character counting is case sensitive."""
         assert string_utils.count_character("Hello", "h") == 0
         assert string_utils.count_character("Hello", "H") == 1
+        assert string_utils.count_character("Wait... what?", ".") == 3
 
     def test_reverse_with_special_characters(self, string_utils):
         """Test reversing strings with special characters."""
@@ -51,8 +52,10 @@ class TestStringUtils:
         """Test palindrome detection with punctuation."""
         assert string_utils.is_palindrome("A man, a plan, a canal: Panama") is True
         assert string_utils.is_palindrome("No lemon, no melon!") is True
+        assert string_utils.is_palindrome(".,!?") is True
 
     def test_count_words_with_multiple_spaces(self, string_utils):
         """Test word counting with multiple consecutive spaces."""
         assert string_utils.count_words("hello   world") == 2
         assert string_utils.count_words("   ") == 0
+        assert string_utils.count_words("hello\tworld\nagain") == 3
